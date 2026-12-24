@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 async function initialize() {
-const response = await fetch('./songs.json');
+const response = await fetch('./songs.json', { cache: 'no-cache' });
 if (!response.ok) throw new Error(`歌曲資料載入失敗 (${response.status})`);
 const songs = await response.json();
 if (!Array.isArray(songs)) throw new Error('歌曲資料格式錯誤');
